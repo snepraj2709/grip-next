@@ -48,6 +48,8 @@ const months = [
 
 const totalPayouts = 24;
 const payoutAmount = 1000;
+const principalAmount = 100000;
+const fdMaturityAmount = 114000;
 
 function formatInr(n: number) {
   return n.toLocaleString("en-IN");
@@ -68,7 +70,12 @@ function allPayouts(): Payout[] {
       issuer: issuers[index % issuers.length],
       date,
     })),
-    { key: "static-maturity", amount: 100000, date: "01 Jan 27", maturity: true },
+    {
+      key: "static-maturity",
+      amount: principalAmount,
+      date: "01 Jan 27",
+      maturity: true,
+    },
   ];
 }
 
@@ -84,7 +91,7 @@ function PhoneStatusBar() {
 function GripPhone({ payouts }: { payouts: Payout[] }) {
   const visible = payouts.slice(-4);
   const monthlyCount = payouts.filter((payout) => !payout.maturity).length;
-  const total = monthlyCount * payoutAmount;
+  const total = payouts.reduce((sum, payout) => sum + payout.amount, 0);
 
   return (
     <div className="phone active">
@@ -136,6 +143,8 @@ function GripPhone({ payouts }: { payouts: Payout[] }) {
 }
 
 function FdPhone({ showMaturity }: { showMaturity: boolean }) {
+  const total = showMaturity ? fdMaturityAmount : 0;
+
   return (
     <div className="phone muted">
       <div className="phone-screen">
@@ -150,7 +159,7 @@ function FdPhone({ showMaturity }: { showMaturity: boolean }) {
         </div>
         <div className="total-card">
           <div className="total-label">Total received</div>
-          <div className="total-val tnum">₹0</div>
+          <div className="total-val tnum">₹{formatInr(total)}</div>
           <div className="total-foot tnum">0 of 24 months</div>
         </div>
         <div className="notif-feed">
@@ -163,7 +172,8 @@ function FdPhone({ showMaturity }: { showMaturity: boolean }) {
                   <span>01 Jan 27</span>
                 </div>
                 <div className="notif-amount tnum">
-                  <span className="credit">₹1,14,000</span> credited
+                  <span className="credit">₹{formatInr(fdMaturityAmount)}</span>{" "}
+                  credited
                 </div>
                 <div className="notif-from">FD maturity</div>
               </div>
@@ -184,7 +194,7 @@ function FdPhone({ showMaturity }: { showMaturity: boolean }) {
   );
 }
 
-export function HeroAnimation({ intervalMs = 700 }: { intervalMs?: number }) {
+export function HeroAnimation({ intervalMs = 250 }: { intervalMs?: number }) {
   const [payouts, setPayouts] = useState<Payout[]>(() =>
     prefersReducedMotion() ? allPayouts() : [],
   );
@@ -218,7 +228,7 @@ export function HeroAnimation({ intervalMs = 700 }: { intervalMs?: number }) {
         ...previous,
         {
           key: `maturity-${Date.now()}`,
-          amount: 100000,
+          amount: principalAmount,
           maturity: true,
           date: "01 Jan 27",
         },

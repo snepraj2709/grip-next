@@ -155,9 +155,8 @@ function Hero() {
               Earn more than your FD. <em>Without</em> the stock market.
             </h1>
             <p className="lede">
-              Companies need money to grow. When you give it to them, they pay
-              you 9-12% a year, paid to your bank account every month.
-              SEBI-regulated. Start with ₹1,000.
+              Earn 9–12% a year. Paid monthly. Backed by real businesses, regulated by SEBI.
+Start with ₹1,000.
             </p>
             <div className="cta-row">
               <a href="#how" className="btn btn-primary">
