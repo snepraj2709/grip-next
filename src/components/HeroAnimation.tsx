@@ -201,9 +201,6 @@ export function HeroAnimation({ intervalMs = 250 }: { intervalMs?: number }) {
   const [showFdMaturity, setShowFdMaturity] = useState(() =>
     prefersReducedMotion(),
   );
-  const [taglineVisible, setTaglineVisible] = useState(() =>
-    prefersReducedMotion(),
-  );
 
   useEffect(() => {
     if (prefersReducedMotion()) {
@@ -217,7 +214,6 @@ export function HeroAnimation({ intervalMs = 250 }: { intervalMs?: number }) {
     const reset = () => {
       setPayouts([]);
       setShowFdMaturity(false);
-      setTaglineVisible(false);
       index = 0;
       timers.push(setTimeout(tick, intervalMs));
     };
@@ -234,7 +230,6 @@ export function HeroAnimation({ intervalMs = 250 }: { intervalMs?: number }) {
         },
       ]);
       setShowFdMaturity(true);
-      setTaglineVisible(true);
       timers.push(setTimeout(reset, 4500));
     };
 
@@ -270,7 +265,7 @@ export function HeroAnimation({ intervalMs = 250 }: { intervalMs?: number }) {
     <div className="phones-stage" aria-label="Monthly payout comparison">
       <GripPhone payouts={payouts} />
       <FdPhone showMaturity={showFdMaturity} />
-      <div className={`phones-tagline${taglineVisible ? " show" : ""}`}>
+      <div className="phones-tagline show">
         Grip earned <em>₹10,000 more</em> and paid you every month.
       </div>
     </div>
