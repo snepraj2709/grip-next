@@ -2,6 +2,7 @@ import { ReturnsCalculator } from "@/components/Calculator";
 import { HeroAnimation } from "@/components/HeroAnimation";
 import { ParallelDiagram } from "@/components/ParallelDiagram";
 import { TrustFlow } from "@/components/TrustFlow";
+import Link from "next/link";
 
 const products = [
   {
@@ -9,6 +10,7 @@ const products = [
     title: "Loans to large companies",
     body: "You lend to credit-rated firms like Shriram, IIFL and NeoGrowth that need working capital.",
     tech: "corporate bonds",
+    href: "/corporatebonds",
   },
   {
     returns: "10 - 12%",
@@ -126,11 +128,12 @@ function Header() {
   return (
     <nav className="nav">
       <div className="wrap nav-inner">
-        <a href="#" className="brand" aria-label="Grip home">
+        <Link href="/" className="brand" aria-label="Grip home">
           <span className="brand-mark">G</span>
           <span>Grip</span>
-        </a>
+        </Link>
         <div className="nav-links" aria-label="Primary navigation">
+          <Link href="/corporatebonds">Corporate bonds</Link>
           <a href="#how">How it works</a>
           <a href="#decide">Compare</a>
           <a href="#risk">Risks</a>
@@ -142,6 +145,32 @@ function Header() {
       </div>
     </nav>
   );
+}
+
+function ProductCard({ product }: { product: (typeof products)[number] }) {
+  const content = (
+    <>
+      <div className="yield-label">Returns</div>
+      <div className="yield tnum">{product.returns}</div>
+      <h4>{product.title}</h4>
+      <p>
+        {product.body}{" "}
+        <span className="tech">
+          Also called <em>{product.tech}</em>.
+        </span>
+      </p>
+    </>
+  );
+
+  if (product.href) {
+    return (
+      <Link className="product product-link" href={product.href}>
+        {content}
+      </Link>
+    );
+  }
+
+  return <div className="product">{content}</div>;
 }
 
 function Hero() {
@@ -259,17 +288,7 @@ function HowItWorks() {
 
         <div className="products">
           {products.map((product) => (
-            <div className="product" key={product.title}>
-              <div className="yield-label">Returns</div>
-              <div className="yield tnum">{product.returns}</div>
-              <h4>{product.title}</h4>
-              <p>
-                {product.body}{" "}
-                <span className="tech">
-                  Also called <em>{product.tech}</em>.
-                </span>
-              </p>
-            </div>
+            <ProductCard product={product} key={product.title} />
           ))}
         </div>
       </div>
